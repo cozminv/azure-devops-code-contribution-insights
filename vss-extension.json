@@ -1,0 +1,62 @@
+{
+  "manifestVersion": 1,
+  "id": "code-contribution-insights",
+  "version": "0.1.0",
+  "name": "Code Contribution Insights",
+  "description": "Insights into code contributions across your Azure DevOps organization.",
+  "publisher": "cozminv",
+  "public": false,
+  "categories": ["Azure Repos", "Analytics"],
+  "targets": [
+    {
+      "id": "Microsoft.VisualStudio.Services"
+    }
+  ],
+  "icons": {
+    "default": "images/icon.png"
+  },
+  "content": {
+    "details": {
+      "path": "overview.md"
+    }
+  },
+  "scopes": [
+    "vso.project",
+    "vso.code",
+    "vso.analytics"
+  ],
+  "contributions": [
+    {
+      "id": "contribution-insights-hub",
+      "type": "ms.vss-web.hub",
+      "description": "View code contribution insights for the project.",
+      "targets": [
+        "ms.vss-analytics-web.analytics-hub-group"
+      ],
+      "properties": {
+        "name": "Contribution Insights",
+        "order": 50,
+        "uri": "dist/hub/insights.html",
+        "iconName": "Insights"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "dist",
+      "addressable": true
+    },
+    {
+      "path": "images",
+      "addressable": true
+    },
+    {
+      "path": "node_modules/azure-devops-extension-sdk",
+      "addressable": true,
+      "packagePath": "lib"
+    },
+    {
+      "path": "overview.md"
+    }
+  ]
+}

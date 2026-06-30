@@ -1,0 +1,41 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #242424;
+  background: #faf9f8;
+}
+
+.insights-page {
+  max-width: 960px;
+  padding: 24px 32px;
+}
+
+.insights-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.insights-subtitle {
+  margin: 0;
+  color: #605e5c;
+}
+
+.insights-card {
+  margin-top: 24px;
+  padding: 20px 24px;
+  border: 1px solid #edebe9;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.insights-card h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.insights-card p {
+  margin: 0;
+  line-height: 1.5;
+}
