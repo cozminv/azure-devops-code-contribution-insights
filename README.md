@@ -1,60 +1,44 @@
 # Code Contribution Insights
 
-Private Azure DevOps extension for surfacing code contribution insights across your organization.
+Private Azure DevOps extension for GitHub-style contribution activity and git-metrics-inspired analytics.
+
+## Features
+
+- **Activity heatmap** — canvas-based 52-week view with day drill-down
+- **All-time global stats** by default (optional period filter)
+- **Contribution types** — commits, pull requests, work items, TFVC changesets
+- **Metrics dashboard** — KPIs, monthly/weekday charts, summary table
+- **Line churn enrichment** — background diff pass with progress UI
+- **Caching** — ExtensionDataService with versioned envelopes
+- **Dashboard widget** — compact widget contribution
 
 ## Prerequisites
 
 - Node.js 18+
-- [Azure DevOps CLI extension (tfx-cli)](https://github.com/microsoft/tfs-cli): `npm install -g tfx-cli`
-- A [Marketplace publisher](https://marketplace.visualstudio.com/manage/createpublisher) linked to your organization
-
-## Setup
-
-1. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-2. Update `vss-extension.json`:
-   - Set `publisher` to your Marketplace publisher ID
-   - Adjust `scopes` and hub placement as your features grow
-
-3. Copy `.env.example` to `.env` and set `AZURE_DEVOPS_EXT_PAT` (Marketplace **Publish** scope) for publishing.
+- [tfx-cli](https://github.com/microsoft/tfs-cli)
+- Marketplace publisher `cozminv`
 
 ## Development
 
 ```bash
-npm run watch   # rebuild on change
-npm run build   # production bundle to dist/
-```
-
-Load the extension in your organization for local testing:
-
-```bash
+npm install
+npm run dev      # watch build
 npm run build
-tfx extension install --manifest-globs vss-extension.json --share-with <your-org-name>
+npm test
+npm run package
 ```
 
-## Package and publish
+Install locally:
 
 ```bash
-npm run package   # creates a .vsix file
-npm run publish   # publishes to your private publisher
+tfx extension install --manifest-globs vss-extension.json --share-with <org>
 ```
 
-After publishing, install the extension from **Organization Settings → Extensions** and share it only with your organization (`public: false` in the manifest).
+## Architecture
 
-## Project structure
+See [AGENTS.md](AGENTS.md) and [docs/lessons/](docs/lessons/).
 
-```
-src/hub/           React hub UI (Contribution Insights)
-dist/              Webpack output (generated)
-images/            Extension icons
-vss-extension.json Extension manifest
-overview.md        Marketplace detail page
-```
+## References
 
-## Hub location
-
-The extension contributes a **Contribution Insights** hub under **Analytics** in project navigation. Change the `targets` value in `vss-extension.json` to place it elsewhere.
+- [vsts-contributions](https://github.com/ostreifel/vsts-contributions)
+- [git-metrics](https://github.com/cozminv/git-metrics)
