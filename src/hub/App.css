@@ -1,13 +1,13 @@
 body {
   margin: 0;
-  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-  color: #242424;
-  background: #faf9f8;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
 }
 
 .insights-page {
-  max-width: 960px;
-  padding: 24px 32px;
+  max-width: 1200px;
+  padding: 24px 32px 48px;
 }
 
 .insights-header h1 {
@@ -18,24 +18,239 @@ body {
 
 .insights-subtitle {
   margin: 0;
-  color: #605e5c;
+  color: var(--muted);
 }
 
-.insights-card {
-  margin-top: 24px;
-  padding: 20px 24px;
-  border: 1px solid #edebe9;
-  border-radius: 4px;
-  background: #ffffff;
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-top: 18px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
 }
 
-.insights-card h2 {
+.filter-bar h2,
+.activity-section h2 {
   margin: 0 0 12px;
   font-size: 16px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.provider-toggles label {
+  font-size: 12px;
+}
+
+.chip,
+.badge {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge.partial {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+button {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+button.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.error {
+  color: #dc2626;
+}
+
+.user-graph {
+  margin-bottom: 20px;
+}
+
+.user-graph h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.contribution-canvas {
+  display: block;
+  cursor: pointer;
+}
+
+.detail-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.detail-item {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.detail-kind {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.detail-sub,
+.detail-time {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.progress-bar {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
+.progress-bar.warn {
+  color: #b45309;
+}
+
+.progress-panel {
+  margin-top: 8px;
+}
+
+.progress-track {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+.progress-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cache-status {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.metrics-dashboard .kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.kpi {
+  background: #fafbff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.kpi .label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kpi .value {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.kpi .value.text {
+  font-size: 13px;
   font-weight: 600;
 }
 
-.insights-card p {
-  margin: 0;
-  line-height: 1.5;
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.chart-box {
+  height: 240px;
+  position: relative;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th.num,
+td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.blame-notice {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+.scope-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.scope-tab {
+  border-radius: 999px;
+}
+
+.scope-tab.active {
+  background: var(--accent);
+  color: #fff;
 }
