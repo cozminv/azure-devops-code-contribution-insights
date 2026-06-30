@@ -1,12 +1,12 @@
 # Code Contribution Insights
 
-A private Azure DevOps extension that surfaces code contribution insights for your organization.
+GitHub-style contribution graphs and contributor analytics for Azure DevOps.
 
-## Features
+## Highlights
 
-- Contribution Insights hub under **Analytics** in project navigation
-- Built with React and the Azure DevOps Extension SDK
+- All-time commit and activity stats (optional date filter)
+- Canvas heatmap with multi-user support
+- Background line-churn enrichment with progress
+- Private extension for your organization
 
-## Installation
-
-Install from your organization's private marketplace after publishing with `tfx extension publish`.
+Install from your organization's shared extensions after publishing.
