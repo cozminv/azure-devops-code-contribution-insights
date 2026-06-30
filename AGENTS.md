@@ -34,32 +34,26 @@ Private Azure DevOps extension (`cozminv.code-contribution-insights`). Reference
 - `src/components/heatmap/` — canvas heatmap
 - `src/components/metrics/` — git-metrics-style dashboard
 - `src/components/progress/` — collection + enrichment progress UI
+- `docs/lessons/` — extension development notes
 
 ## Build and publish
 
 ```bash
+npm install
 npm run build
+npm test
 npm run package
 tfx extension install --manifest-globs vss-extension.json --share-with <org>
 ```
 
 ## Commits
 
-Conventional Commits; subject ≤ 52 characters. See `.cursor/rules/commit-messages.mdc`.
+Use [Conventional Commits](https://www.conventionalcommits.org/); subject ≤ 52 characters. See `.cursor/rules/commit-messages.mdc`.
 
-**One logical change per commit** — split schema, implementation, and tests when they land separately.
-
-## Git workflow
-
-- **`main`** — stable; no feature work.
-- **`feat/contribution-insights`** — long-lived integration branch (do **not** merge to `main` unless explicitly asked).
-- **Atomic commits** directly on the feature branch; Conventional Commits, subject ≤ 52 chars.
-- No phase sub-branches unless a phase is large enough to warrant isolation.
+One logical change per commit. Bump `CACHE_SCHEMA_VERSION` in `src/models/cache.ts` when cache payload shape or aggregation rules change.
 
 ## Do not
 
-- Commit feature work directly to `main`.
-- Merge `feat/contribution-insights` into `main` unless the user explicitly requests it.
 - Cap global stats at 365 days by default.
 - Call unfiltered commit APIs (author is always required).
 - Store secrets or PATs in the repo.
