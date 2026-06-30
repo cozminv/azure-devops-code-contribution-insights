@@ -10,7 +10,18 @@ const manifest = JSON.parse(
 ) as { version: string };
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: "ado-sdk-script",
+      transformIndexHtml(html) {
+        return html.replace(
+          "<head>",
+          '<head>\n    <script src="../../lib/SDK.min.js"></script>',
+        );
+      },
+    },
+  ],
   base: "./",
   root: resolve(rootDir, "src/hub"),
   define: {
