@@ -53,21 +53,13 @@ Conventional Commits; subject ≤ 52 characters. See `.cursor/rules/commit-messa
 
 - **`main`** — stable; no feature work.
 - **`feat/contribution-insights`** — long-lived integration branch (do **not** merge to `main` unless explicitly asked).
-- **Phase sub-branches** — e.g. `feat/contribution-insights/phase-0-vite-infra`; branch from the feature branch.
-- **Merge sub-branch → feature** — always `git merge --no-ff` with a `merge: phase N …` message.
-- Add finer sub-branches for large tasks within a phase when useful.
-
-```bash
-git checkout feat/contribution-insights
-git merge --no-ff feat/contribution-insights/phase-0-vite-infra \
-  -m "merge: phase 0 vite and infrastructure"
-```
+- **Atomic commits** directly on the feature branch; Conventional Commits, subject ≤ 52 chars.
+- No phase sub-branches unless a phase is large enough to warrant isolation.
 
 ## Do not
 
 - Commit feature work directly to `main`.
 - Merge `feat/contribution-insights` into `main` unless the user explicitly requests it.
-- Use fast-forward merges when integrating phase sub-branches (always `--no-ff`).
 - Cap global stats at 365 days by default.
 - Call unfiltered commit APIs (author is always required).
 - Store secrets or PATs in the repo.
