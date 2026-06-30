@@ -1,0 +1,48 @@
+---
+description: Conventional commit format and length for AI-generated commit messages
+alwaysApply: true
+---
+
+# Commit Messages (Conventional Commits)
+
+When suggesting or generating commit messages:
+
+- **Format**: Use [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): subject`
+  - **Type**: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `style`, `perf`, `ci`, or `build`.
+  - **Scope** (optional): short noun, e.g. `hub`, `manifest`, `build`.
+  - **Subject**: imperative mood, lowercase after the colon, no period at the end.
+- **Length**: Subject line must be **at most 52 characters**. If the message has a body, wrap body lines at 72 characters.
+- **Body**: Optional. Keep it succinct (1–2 sentences). Explain **why**, not a file list.
+  Do not add a body when the subject alone is clear.
+- **Language**: Use English.
+
+## Type selection
+
+Choose `type` by behavior impact, not by file kind:
+
+- `fix`: bug fix, regression, runtime/build error, incorrect behavior
+- `feat`: new user-visible capability
+- `refactor`: internal restructuring with no behavior change
+- `perf`: measurable performance improvement
+- `test`: only tests added/updated
+- `docs`: only documentation changes
+- `style`: formatting-only
+- `chore`: maintenance/config/tooling not user-visible
+- `ci` / `build`: CI pipeline or build-system changes
+
+## Agent git commits
+
+When running `git commit`, use a HEREDOC. Subject-only: one line inside the HEREDOC.
+
+```bash
+git commit -m "$(cat <<'EOF'
+chore: initialize azure devops extension scaffold
+EOF
+)"
+```
+
+Before outputting a commit message:
+
+1. Pick `type` by behavior impact.
+2. Count the subject — if over 52 characters, shorten or move detail to the body.
+3. Add a body only when the subject alone would hide important context.
