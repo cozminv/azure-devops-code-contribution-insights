@@ -9,7 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "package": "npm run build && tfx extension create --manifest-globs vss-extension.json",
-    "publish": "npm run build && dotenv -- tfx extension publish --manifest-globs vss-extension.json"
+    "publish": "npm run build && node scripts/publish.mjs"
   },
   "dependencies": {
     "azure-devops-extension-api": "^4.258.0",
@@ -22,7 +22,7 @@
     "@types/node": "^22.10.2",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
-    "dotenv-cli": "^8.0.0",
+    "dotenv": "^16.6.1",
     "@vitejs/plugin-react": "^4.3.4",
     "typescript": "^5.7.2",
     "vite": "^6.0.3",
