@@ -23,6 +23,8 @@
   "scopes": [
     "vso.project",
     "vso.code",
+    "vso.work",
+    "vso.identity",
     "vso.analytics"
   ],
   "contributions": [
@@ -31,13 +33,29 @@
       "type": "ms.vss-web.hub",
       "description": "View code contribution insights for the project.",
       "targets": [
-        "ms.vss-analytics-web.analytics-hub-group"
+        "ms.vss-code-web.code-hub-group"
       ],
       "properties": {
         "name": "Contribution Insights",
         "order": 50,
-        "uri": "dist/hub/insights.html",
+        "uri": "dist/hub/index.html",
         "iconName": "Insights"
+      }
+    },
+    {
+      "id": "contribution-insights-widget",
+      "type": "ms.vss-dashboards-web.widget",
+      "targets": [
+        "ms.vss-dashboards-web.widget-catalog"
+      ],
+      "properties": {
+        "name": "Contribution Insights",
+        "description": "Compact contribution summary widget",
+        "uri": "dist/hub/index.html",
+        "supportedSizes": [
+          { "rowSpan": 1, "columnSpan": 2 }
+        ],
+        "supportedScopes": ["project_team"]
       }
     }
   ],
