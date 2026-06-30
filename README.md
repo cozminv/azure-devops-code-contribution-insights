@@ -26,6 +26,7 @@ npm run dev      # watch build
 npm run build
 npm test
 npm run package
+npm run publish   # requires .env; see docs/publishing-azure-devops-server.md
 ```
 
 Install locally:
